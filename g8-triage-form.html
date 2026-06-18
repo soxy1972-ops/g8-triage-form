@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>G8 Education – Help & Request Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --teal:      #006A68;
+  --teal-mid:  #00827F;
+  --teal-lt:   #E8F4F4;
+  --teal-xlt:  #F2F9F9;
+  --gold:      #C8972A;
+  --gold-lt:   #FDF6E7;
+  --green:     #1A7A4A;
+  --green-lt:  #E6F5ED;
+  --n50:       #F7F8FA;
+  --n100:      #EEF0F4;
+  --n200:      #DEE1E8;
+  --n300:      #C5CAD4;
+  --n400:      #9099A8;
+  --n600:      #4E5869;
+  --n800:      #1C2333;
+  --warn:      #B45309;
+  --warn-lt:   #FFFBEB;
+  --r:         10px;
+  --sh:        0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.07);
+  --sh-lg:     0 8px 40px rgba(0,0,0,.12);
+}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--n50);
+  color:var(--n800);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ─ HEADER ─ */
+.site-header{
+  background:var(--teal);
+  padding:0 24px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo-mark{
+  width:34px;height:34px;
+  background:rgba(255,255,255,.15);
+  border:1.5px solid rgba(255,255,255,.3);
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;
+  font-size:16px;color:white;font-weight:300;
+  flex-shrink:0;
+}
+.header-text h1{font-size:15px;font-weight:600;color:white;letter-spacing:-.2px}
+.header-text p{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:1px}
+
+/* ─ PROGRESS BAR ─ */
+.progress-wrap{
+  background:var(--teal-lt);
+  border-bottom:1px solid var(--teal-xlt);
+  padding:12px 24px;
+}
+.progress-inner{
+  max-width:680px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;
+}
+.progress-bar-track{
+  flex:1;height:4px;
+  background:var(--n200);
+  border-radius:4px;
+  overflow:hidden;
+}
+.progress-bar-fill{
+  height:100%;background:var(--teal);
+  border-radius:4px;
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+.progress-label{
+  font-size:12px;font-weight:500;
+  color:var(--teal);
+  white-space:nowrap;
+  min-width:80px;
+  text-align:right;
+}
+
+/* ─ MAIN ─ */
+main{
+  flex:1;
+  max-width:680px;
+  width:100%;
+  margin:0 auto;
+  padding:28px 20px 60px;
+}
+
+/* ─ SCREEN ─ */
+.screen{display:none;animation:fadeUp .3s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ─ QUESTION HEADER ─ */
+.q-header{margin-bottom:20px}
+.q-eyebrow{
+  font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.9px;
+  color:var(--n400);margin-bottom:6px;
+}
+.q-title{
+  font-family:'Fraunces',serif;
+  font-size:26px;font-weight:300;
+  line-height:1.2;color:var(--n800);
+  letter-spacing:-.3px;
+}
+.q-sub{
+  font-size:14px;color:var(--n600);
+  line-height:1.55;margin-top:8px;
+}
+
+/* ─ CATEGORY GRID ─ */
+.cat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;margin-bottom:20px;
+}
+.cat-card{
+  background:white;
+  border:1.5px solid var(--n200);
+  border-radius:var(--r);
+  padding:16px;
+  cursor:pointer;
+  transition:all .18s;
+  text-align:left;
+  display:flex;flex-direction:column;gap:6px;
+}
+.cat-card:hover{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px var(--teal-lt);
+  transform:translateY(-1px);
+}
+.cat-card .cat-icon{font-size:22px;line-height:1}
+.cat-card .cat-name{font-size:14px;font-weight:600;color:var(--n800)}
+.cat-card .cat-desc{font-size:12px;color:var(--n400);line-height:1.4}
+
+/* ─ SUB-OPTION LIST ─ */
+.sub-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.sub-item{
+  background:white;
+  border:1.5px solid var(--n200);
+  border-radius:var(--r);
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;gap:12px;
+  text-align:left;
+}
+.sub-item:hover{
+  border-color:var(--teal);
+  background:var(--teal-xlt);
+}
+.sub-item .sub-icon{font-size:18px;flex-shrink:0}
+.sub-item .sub-text{flex:1}
+.sub-item .sub-name{font-size:14px;font-weight:500;color:var(--n800)}
+.sub-item .sub-hint{font-size:12px;color:var(--n400);margin-top:2px}
+.sub-item .sub-arrow{color:var(--n300);font-size:16px;flex-shrink:0}
+
+/* ─ SELF-SERVE ANSWER ─ */
+.answer-card{
+  background:var(--green-lt);
+  border:1.5px solid #A3D9B8;
+  border-radius:var(--r);
+  padding:20px;
+  margin-bottom:16px;
+}
+.answer-eyebrow{
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.8px;
+  color:var(--green);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.answer-body{
+  font-size:14px;line-height:1.65;color:var(--n800);
+}
+.answer-body p{margin-bottom:8px}
+.answer-body p:last-child{margin-bottom:0}
+.answer-body strong{font-weight:600}
+.answer-body a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+
+/* ─ ROUTE CARD ─ */
+.route-card{
+  background:white;
+  border:1.5px solid var(--n200);
+  border-radius:var(--r);
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:var(--sh);
+}
+.route-dept-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--teal);color:white;
+  font-size:11.5px;font-weight:600;
+  padding:4px 10px;border-radius:20px;
+  margin-bottom:12px;
+}
+.route-title{font-size:16px;font-weight:600;margin-bottom:4px}
+.route-sub{font-size:13px;color:var(--n600);margin-bottom:16px;line-height:1.5}
+
+/* ─ EMAIL BLOCK ─ */
+.email-block{
+  background:var(--n50);
+  border:1.5px solid var(--n200);
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:14px;
+  font-size:13px;
+}
+.email-row{
+  display:flex;
+  padding:10px 14px;
+  border-bottom:1px solid var(--n200);
+  gap:10px;
+  line-height:1.5;
+}
+.email-row:last-child{border-bottom:none}
+.email-row.body-row{align-items:flex-start}
+.email-lbl{
+  font-weight:600;font-size:11.5px;
+  color:var(--n400);
+  min-width:48px;padding-top:1px;
+  flex-shrink:0;
+}
+.email-val{flex:1;color:var(--n800)}
+.email-body-text{white-space:pre-wrap;line-height:1.65}
+
+/* ─ BUTTONS ─ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 20px;border-radius:8px;
+  font-size:14px;font-weight:600;
+  cursor:pointer;border:none;transition:all .15s;
+  text-decoration:none;font-family:'Inter',sans-serif;
+}
+.btn-primary{background:var(--teal);color:white}
+.btn-primary:hover{background:var(--teal-mid)}
+.btn-gold{background:var(--gold);color:white}
+.btn-gold:hover{background:#b0831f}
+.btn-ghost{
+  background:transparent;color:var(--n600);
+  border:1.5px solid var(--n200);
+}
+.btn-ghost:hover{border-color:var(--n400);color:var(--n800)}
+.btn-sm{padding:8px 14px;font-size:13px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ─ BACK BUTTON ─ */
+.back-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:13px;color:var(--n400);
+  background:none;border:none;cursor:pointer;
+  margin-bottom:18px;padding:0;
+  transition:color .15s;font-family:'Inter',sans-serif;
+}
+.back-btn:hover{color:var(--n800)}
+
+/* ─ NOT SURE LINK ─ */
+.not-sure-row{
+  text-align:center;margin-top:16px;
+}
+.not-sure-btn{
+  font-size:13px;color:var(--n400);
+  background:none;border:none;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;
+  font-family:'Inter',sans-serif;
+}
+.not-sure-btn:hover{color:var(--n600)}
+
+/* ─ DIVIDER ─ */
+.divider{
+  text-align:center;font-size:12px;color:var(--n300);
+  margin:14px 0;position:relative;
+}
+.divider::before,.divider::after{
+  content:'';position:absolute;top:50%;width:42%;height:1px;
+  background:var(--n200);
+}
+.divider::before{left:0}
+.divider::after{right:0}
+
+/* ─ DEPT BROWSE ─ */
+.dept-browse{display:flex;flex-direction:column;gap:8px}
+.dept-row{
+  background:white;border:1.5px solid var(--n200);
+  border-radius:var(--r);padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.dept-row-icon{font-size:20px;flex-shrink:0}
+.dept-row-text{flex:1}
+.dept-row-name{font-size:14px;font-weight:600}
+.dept-row-desc{font-size:12px;color:var(--n400);margin-top:2px;line-height:1.4}
+.dept-row-email{font-size:12px;color:var(--teal);margin-top:3px}
+
+/* ─ TOAST ─ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--n800);color:white;
+  padding:10px 20px;border-radius:8px;
+  font-size:13px;font-weight:500;
+  opacity:0;transition:opacity .25s, transform .25s;
+  pointer-events:none;z-index:999;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─ FOOTER ─ */
+footer{
+  text-align:center;font-size:11px;color:var(--n400);
+  padding:14px;border-top:1px solid var(--n200);
+}
+
+@media(max-width:520px){
+  .cat-grid{grid-template-columns:1fr}
+  .q-title{font-size:22px}
+  .site-header{padding:0 16px}
+  main{padding:20px 14px 50px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-mark">G8</div>
+  <div class="header-text">
+    <h1>Help &amp; Request Portal</h1>
+    <p>G8 Education · Internal use only</p>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width:10%"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">Getting started</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ SCREEN: WELCOME ══ -->
+  <div class="screen active" id="s-welcome">
+    <div class="q-header">
+      <div class="q-eyebrow">Welcome</div>
+      <div class="q-title">What do you need help with today?</div>
+      <div class="q-sub">Select the area that best matches your request and we'll point you to the right team — or answer your question right here.</div>
+    </div>
+
+    <div class="cat-grid">
+      <button class="cat-card" onclick="goCategory('finance')">
+        <span class="cat-icon">💳</span>
+        <span class="cat-name">Finance &amp; Payments</span>
+        <span class="cat-desc">Invoices, payments, credit notes, reimbursements</span>
+      </button>
+      <button class="cat-card" onclick="goCategory('procurement')">
+        <span class="cat-icon">📦</span>
+        <span class="cat-name">Purchasing &amp; Suppliers</span>
+        <span class="cat-desc">New suppliers, purchase orders, contracts, sourcing</span>
+      </button>
+      <button class="cat-card" onclick="goCategory('it')">
+        <span class="cat-icon">💻</span>
+        <span class="cat-name">IT &amp; Systems</span>
+        <span class="cat-desc">Access, passwords, hardware, software, network</span>
+      </button>
+      <button class="cat-card" onclick="goCategory('hr')">
+        <span class="cat-icon">👤</span>
+        <span class="cat-name">HR &amp; People</span>
+        <span class="cat-desc">Payroll, leave, contracts, onboarding, policies</span>
+      </button>
+      <button class="cat-card" onclick="goCategory('facilities')">
+        <span class="cat-icon">🏢</span>
+        <span class="cat-name">Facilities &amp; Maintenance</span>
+        <span class="cat-desc">Repairs, cleaning, equipment, building issues</span>
+      </button>
+      <button class="cat-card" onclick="goCategory('operations')">
+        <span class="cat-icon">🏫</span>
+        <span class="cat-name">Centre &amp; Operations</span>
+        <span class="cat-desc">Enrolments, regulatory, licensing, centre support</span>
+      </button>
+    </div>
+
+    <div class="not-sure-row">
+      <button class="not-sure-btn" onclick="goScreen('s-browse')">Not sure which team? Browse all departments →</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: FINANCE SUB-OPTIONS ══ -->
+  <div class="screen" id="s-finance">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">Finance &amp; Payments</div>
+      <div class="q-title">What's the nature of your request?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('ap-invoice')">
+        <span class="sub-icon">🧾</span>
+        <span class="sub-text">
+          <div class="sub-name">Invoice hasn't been paid</div>
+          <div class="sub-hint">Overdue payment, supplier chasing, payment status</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ap-creditnote')">
+        <span class="sub-icon">📄</span>
+        <span class="sub-text">
+          <div class="sub-name">Credit note or remittance query</div>
+          <div class="sub-hint">Applying credits, remittance advice, statement reconciliation</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ap-reimbursement')">
+        <span class="sub-icon">💰</span>
+        <span class="sub-text">
+          <div class="sub-name">Staff expense or reimbursement</div>
+          <div class="sub-hint">Out-of-pocket expenses, claim forms, reimbursement status</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ap-bankdetails')">
+        <span class="sub-icon">🏦</span>
+        <span class="sub-text">
+          <div class="sub-name">Update bank or payment details</div>
+          <div class="sub-hint">Supplier bank account changes, EFT details</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ap-other')">
+        <span class="sub-icon">❓</span>
+        <span class="sub-text">
+          <div class="sub-name">Something else finance-related</div>
+          <div class="sub-hint">Other accounts payable or financial queries</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PROCUREMENT SUB-OPTIONS ══ -->
+  <div class="screen" id="s-procurement">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">Purchasing &amp; Suppliers</div>
+      <div class="q-title">What do you need from Procurement?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('proc-newsupplier')">
+        <span class="sub-icon">🤝</span>
+        <span class="sub-text">
+          <div class="sub-name">Set up a new supplier</div>
+          <div class="sub-hint">Onboard a vendor not yet in the system</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('proc-po')">
+        <span class="sub-icon">📋</span>
+        <span class="sub-text">
+          <div class="sub-name">Purchase order or approval</div>
+          <div class="sub-hint">Raise a PO, get spend approved, PO status</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('proc-contract')">
+        <span class="sub-icon">📝</span>
+        <span class="sub-text">
+          <div class="sub-name">Contract or agreement</div>
+          <div class="sub-hint">Review, sign, renew or query a supplier contract</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('proc-sourcing')">
+        <span class="sub-icon">🔍</span>
+        <span class="sub-text">
+          <div class="sub-name">Sourcing or tender</div>
+          <div class="sub-hint">Quotes, RFQs, market research, new category</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('proc-other')">
+        <span class="sub-icon">❓</span>
+        <span class="sub-text">
+          <div class="sub-name">Something else</div>
+          <div class="sub-hint">Other procurement or supply chain matters</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: IT SUB-OPTIONS ══ -->
+  <div class="screen" id="s-it">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">IT &amp; Systems</div>
+      <div class="q-title">What kind of IT help do you need?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('it-access')">
+        <span class="sub-icon">🔑</span>
+        <span class="sub-text">
+          <div class="sub-name">System access or password reset</div>
+          <div class="sub-hint">Can't log in, locked out, new software access</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('it-hardware')">
+        <span class="sub-icon">🖥️</span>
+        <span class="sub-text">
+          <div class="sub-name">Hardware or device issue</div>
+          <div class="sub-hint">Laptop, printer, phone, monitor not working</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('it-newstarter')">
+        <span class="sub-icon">👋</span>
+        <span class="sub-text">
+          <div class="sub-name">New starter IT setup</div>
+          <div class="sub-hint">Set up laptop, email, system access for new employee</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('it-software')">
+        <span class="sub-icon">⚙️</span>
+        <span class="sub-text">
+          <div class="sub-name">Software or application issue</div>
+          <div class="sub-hint">App crashing, error messages, install requests</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('it-network')">
+        <span class="sub-icon">📶</span>
+        <span class="sub-text">
+          <div class="sub-name">Network or connectivity</div>
+          <div class="sub-hint">Wi-Fi, VPN, slow internet, connection drops</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HR SUB-OPTIONS ══ -->
+  <div class="screen" id="s-hr">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">HR &amp; People</div>
+      <div class="q-title">What do you need from HR?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('hr-payroll')">
+        <span class="sub-icon">💵</span>
+        <span class="sub-text">
+          <div class="sub-name">Payroll or pay query</div>
+          <div class="sub-hint">Pay incorrect, missing payment, payslip, tax</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('hr-leave')">
+        <span class="sub-icon">🌴</span>
+        <span class="sub-text">
+          <div class="sub-name">Leave or rostering</div>
+          <div class="sub-hint">Annual leave, sick leave, leave balances, scheduling</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('hr-onboarding')">
+        <span class="sub-icon">📋</span>
+        <span class="sub-text">
+          <div class="sub-name">Onboarding or new starter</div>
+          <div class="sub-hint">Employment paperwork, induction, contract queries</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('hr-policy')">
+        <span class="sub-icon">📖</span>
+        <span class="sub-text">
+          <div class="sub-name">Policy or entitlements question</div>
+          <div class="sub-hint">Parental leave, flexible work, WHS, code of conduct</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('hr-other')">
+        <span class="sub-icon">❓</span>
+        <span class="sub-text">
+          <div class="sub-name">Something else</div>
+          <div class="sub-hint">Performance, workplace concerns, general HR queries</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: FACILITIES SUB-OPTIONS ══ -->
+  <div class="screen" id="s-facilities">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">Facilities &amp; Maintenance</div>
+      <div class="q-title">What type of facilities issue is this?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('fac-repair')">
+        <span class="sub-icon">🔧</span>
+        <span class="sub-text">
+          <div class="sub-name">Building repair or maintenance</div>
+          <div class="sub-hint">Leaks, damage, broken fixtures, wear and tear</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('fac-equipment')">
+        <span class="sub-icon">🪑</span>
+        <span class="sub-text">
+          <div class="sub-name">Equipment or furniture</div>
+          <div class="sub-hint">Broken equipment, furniture request, appliance issue</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('fac-cleaning')">
+        <span class="sub-icon">🧹</span>
+        <span class="sub-text">
+          <div class="sub-name">Cleaning or hygiene</div>
+          <div class="sub-hint">Cleaning standards, missed service, hygiene concern</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('fac-safety')">
+        <span class="sub-icon">⚠️</span>
+        <span class="sub-text">
+          <div class="sub-name">Safety or hazard</div>
+          <div class="sub-hint">WHS concern, hazard report, urgent safety issue</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: OPERATIONS SUB-OPTIONS ══ -->
+  <div class="screen" id="s-operations">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">Centre &amp; Operations</div>
+      <div class="q-title">What does your request relate to?</div>
+    </div>
+    <div class="sub-list">
+      <button class="sub-item" onclick="goResult('ops-enrolment')">
+        <span class="sub-icon">📝</span>
+        <span class="sub-text">
+          <div class="sub-name">Enrolment or waitlist</div>
+          <div class="sub-hint">Child enrolment, place availability, waitlist management</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ops-regulatory')">
+        <span class="sub-icon">📋</span>
+        <span class="sub-text">
+          <div class="sub-name">Regulatory or licensing</div>
+          <div class="sub-hint">ACECQA, NQF compliance, service approval, audits</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ops-parent')">
+        <span class="sub-icon">👨‍👩‍👧</span>
+        <span class="sub-text">
+          <div class="sub-name">Parent or family query escalation</div>
+          <div class="sub-hint">Parent complaint or query that needs centre support</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+      <button class="sub-item" onclick="goResult('ops-other')">
+        <span class="sub-icon">❓</span>
+        <span class="sub-text">
+          <div class="sub-name">Other centre operations matter</div>
+          <div class="sub-hint">General operational query or support needed</div>
+        </span>
+        <span class="sub-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: RESULT ══ -->
+  <div class="screen" id="s-result">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div id="resultContent"></div>
+  </div>
+
+  <!-- ══ SCREEN: BROWSE ALL ══ -->
+  <div class="screen" id="s-browse">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="q-header">
+      <div class="q-eyebrow">All departments</div>
+      <div class="q-title">Browse all teams</div>
+      <div class="q-sub">Select a team to email them directly, or go back and use the guided form to get a pre-written request.</div>
+    </div>
+    <div class="dept-browse" id="deptBrowseList"></div>
+  </div>
+
+</main>
+
+<footer>G8 Education Internal Portal · For staff use only · Not for external distribution</footer>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONFIGURATION — edit this section to customise
+// ═══════════════════════════════════════════════
+const CONFIG = {
+  org: 'G8 Education',
+  departments: {
+    procurement: {
+      name: 'Procurement',
+      email: 'procurement@g8education.edu.au',
+      icon: '📦',
+      desc: 'Supplier contracts, purchasing, vendor setup, new supplier onboarding, spend approvals, purchase orders'
+    },
+    ap: {
+      name: 'Finance / Accounts Payable',
+      email: 'ap@g8education.edu.au',
+      icon: '💳',
+      desc: 'Invoice payment, remittances, payment queries, credit notes, supplier statements'
+    },
+    it: {
+      name: 'IT Helpdesk',
+      email: 'it.helpdesk@g8education.edu.au',
+      icon: '💻',
+      desc: 'Software access, hardware faults, system passwords, network issues, laptop setup'
+    },
+    hr: {
+      name: 'HR & People',
+      email: 'hr@g8education.edu.au',
+      icon: '👤',
+      desc: 'Payroll, leave, employment contracts, onboarding, performance, policy'
+    },
+    facilities: {
+      name: 'Facilities',
+      email: 'facilities@g8education.edu.au',
+      icon: '🏢',
+      desc: 'Maintenance, building repairs, equipment servicing, cleaning'
+    },
+    operations: {
+      name: 'Centre Operations',
+      email: 'operations@g8education.edu.au',
+      icon: '🏫',
+      desc: 'Enrolments, parent queries, licensing, regulatory matters'
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════
+// RESULT DEFINITIONS
+// Each result has: type ('route'|'selfserve'), dept key,
+// headline, self-serve answer (if applicable), email subject & body template
+// ═══════════════════════════════════════════════
+const RESULTS = {
+
+  // ── FINANCE ──
+  'ap-invoice': {
+    type: 'route', dept: 'ap',
+    headline: 'Invoice payment query',
+    emailSubject: 'Invoice Payment Query – [Your Name / Supplier Name]',
+    emailBody: `I am writing to follow up on an outstanding invoice that has not yet been received or processed.\n\nCould you please advise on the current status of this payment? I can provide the invoice number, supplier name, and amount if helpful — please let me know what details you need.\n\nThank you for your assistance.`
+  },
+  'ap-creditnote': {
+    type: 'route', dept: 'ap',
+    headline: 'Credit note or statement query',
+    emailSubject: 'Credit Note / Statement Query – [Supplier Name]',
+    emailBody: `I am writing regarding a credit note or statement reconciliation matter.\n\nPlease could you review the details and advise on the correct process to apply this credit or reconcile the statement? I am happy to provide any supporting documentation required.\n\nThank you.`
+  },
+  'ap-reimbursement': {
+    type: 'route', dept: 'ap',
+    headline: 'Staff expense reimbursement',
+    emailSubject: 'Expense Reimbursement Request – [Your Name]',
+    emailBody: `I would like to submit a reimbursement claim for out-of-pocket expenses incurred on behalf of G8 Education.\n\nI have attached the relevant receipts and a completed expense claim form. Please let me know if any additional information or approvals are required to process this claim.\n\nThank you.`
+  },
+  'ap-bankdetails': {
+    type: 'route', dept: 'ap',
+    headline: 'Supplier bank detail update',
+    emailSubject: 'Supplier Bank Detail Update – [Supplier Name]',
+    emailBody: `I am writing to request an update to the bank account details on file for a supplier.\n\nPlease note that bank detail changes should be verified directly with the supplier before processing, in line with fraud prevention procedures. I can provide the supplier name and updated details upon request.\n\nThank you.`
+  },
+  'ap-other': {
+    type: 'route', dept: 'ap',
+    headline: 'Accounts payable query',
+    emailSubject: 'Accounts Payable Query – [Brief Description]',
+    emailBody: `I am writing with a query regarding an accounts payable matter.\n\nCould you please review and advise on the appropriate next steps? I am happy to provide any additional information needed.\n\nThank you.`
+  },
+
+  // ── PROCUREMENT ──
+  'proc-newsupplier': {
+    type: 'selfserve',
+    headline: 'New supplier setup',
+    answer: `<p>New supplier onboarding is managed by the <strong>Procurement team</strong>. To get a new supplier set up, you'll need to raise a request with Procurement who will manage the onboarding process, including supplier verification and system setup.</p><p><strong>What to include in your request:</strong> supplier name, contact details, what goods or services they'll provide, estimated spend, and whether you have a quote or proposal from them.</p>`,
+    routeToDept: 'procurement',
+    emailSubject: 'New Supplier Setup Request – [Supplier Name]',
+    emailBody: `I would like to request the onboarding of a new supplier into the G8 Education system.\n\nSupplier name: [Supplier Name]\nGoods/Services: [Description]\nEstimated annual spend: [Amount]\nReason for selecting this supplier: [Brief reason]\n\nI have attached any supporting documentation (quotes, proposals). Please let me know what additional information or approvals are required to proceed.`
+  },
+  'proc-po': {
+    type: 'route', dept: 'procurement',
+    headline: 'Purchase order or spend approval',
+    emailSubject: 'Purchase Order Request – [Description / Supplier]',
+    emailBody: `I would like to request a purchase order or spend approval for the following:\n\nSupplier: [Supplier Name]\nDescription of goods/services: [Description]\nEstimated value: $[Amount]\nBusiness justification: [Brief reason]\nRequired by date: [Date]\n\nPlease let me know if further approvals or supporting documentation are needed.`
+  },
+  'proc-contract': {
+    type: 'route', dept: 'procurement',
+    headline: 'Contract or supplier agreement',
+    emailSubject: 'Contract Query – [Supplier Name]',
+    emailBody: `I am writing regarding a supplier contract or agreement matter.\n\nSupplier: [Supplier Name]\nContract type / description: [Description]\nQuery or action required: [Describe what you need — e.g. review, renewal, signature]\n\nPlease advise on the next steps and I am happy to provide any additional context.`
+  },
+  'proc-sourcing': {
+    type: 'route', dept: 'procurement',
+    headline: 'Sourcing or tender request',
+    emailSubject: 'Sourcing Request – [Category / Description]',
+    emailBody: `I would like to request Procurement support for a sourcing exercise.\n\nCategory or requirement: [Description]\nEstimated spend or volume: [Amount/Volume]\nTimeline or required by date: [Date]\nBackground or context: [Brief description of the need]\n\nPlease let me know what information you need to scope this and how we can proceed.`
+  },
+  'proc-other': {
+    type: 'route', dept: 'procurement',
+    headline: 'General procurement query',
+    emailSubject: 'Procurement Query – [Brief Description]',
+    emailBody: `I have a procurement-related query I would like assistance with.\n\nDescription: [Please describe your request or question here]\n\nCould you advise on the appropriate process or next steps? I am happy to provide more information if needed. Thank you.`
+  },
+
+  // ── IT ──
+  'it-access': {
+    type: 'selfserve',
+    headline: 'System access or password reset',
+    answer: `<p>For <strong>password resets</strong>, you may be able to self-reset via the Microsoft login page using "Forgot my password" — this works if your account is set up for self-service password reset (SSPR).</p><p>If you need <strong>new system access</strong> or are completely locked out, raise a ticket directly with the <strong>IT Helpdesk</strong> using the button below. Include your employee ID, the system you need access to, and your manager's name for approval.</p>`,
+    routeToDept: 'it',
+    emailSubject: 'System Access / Password Reset Request – [Your Name]',
+    emailBody: `I require assistance with system access or a password reset.\n\nEmployee name: [Your Name]\nEmployee ID: [ID]\nSystem or application: [System name]\nNature of issue: [e.g. locked out / need new access / permission change]\nManager / approver: [Manager name]\n\nPlease advise on next steps or process this request at your earliest convenience. Thank you.`
+  },
+  'it-hardware': {
+    type: 'route', dept: 'it',
+    headline: 'Hardware or device fault',
+    emailSubject: 'Hardware Issue – [Device Type] – [Your Name]',
+    emailBody: `I am experiencing an issue with IT hardware and require support.\n\nDevice type: [e.g. laptop, printer, monitor]\nAsset tag / serial number (if known): [Number]\nDescription of fault: [Describe the issue]\nLocation: [Centre/office location]\nUrgency: [e.g. blocking work / can work around]\n\nPlease let me know next steps or when a technician can assist. Thank you.`
+  },
+  'it-newstarter': {
+    type: 'route', dept: 'it',
+    headline: 'New starter IT setup',
+    emailSubject: 'New Starter IT Setup – [Employee Name] – Start Date [Date]',
+    emailBody: `I am writing to request IT setup for a new team member.\n\nEmployee name: [Full name]\nRole / position: [Job title]\nStart date: [Date]\nSystems access required: [List systems, e.g. email, HRIS, finance system]\nManager: [Your name]\n\nPlease confirm what information you need from us to complete the setup before their start date. Thank you.`
+  },
+  'it-software': {
+    type: 'route', dept: 'it',
+    headline: 'Software or application issue',
+    emailSubject: 'Software Issue – [Application Name] – [Your Name]',
+    emailBody: `I am experiencing an issue with a software application and require IT support.\n\nApplication: [Application name]\nDescription of issue: [Describe what is happening, including any error messages]\nWhen it started: [Date/time]\nSteps already tried: [e.g. restarted, cleared cache]\n\nPlease advise or log a support ticket at your earliest convenience. Thank you.`
+  },
+  'it-network': {
+    type: 'route', dept: 'it',
+    headline: 'Network or connectivity issue',
+    emailSubject: 'Network / Connectivity Issue – [Your Name / Location]',
+    emailBody: `I am experiencing a network or internet connectivity issue and require IT support.\n\nLocation: [Centre or office]\nDescription of issue: [e.g. no Wi-Fi, VPN not connecting, slow speeds]\nDevices affected: [e.g. all devices / specific device]\nWhen it started: [Date/time]\n\nPlease advise on next steps. Thank you.`
+  },
+
+  // ── HR ──
+  'hr-payroll': {
+    type: 'selfserve',
+    headline: 'Payroll or pay query',
+    answer: `<p>Pay queries are handled by the <strong>HR & People team</strong>. Before raising a ticket, check your payslip in the HR self-service portal — payslips are usually available by 5pm Thursday before pay day.</p><p>If there's a discrepancy or you haven't been paid, contact HR directly with your employee ID, the pay period in question, and a description of the issue so they can investigate promptly.</p>`,
+    routeToDept: 'hr',
+    emailSubject: 'Payroll Query – [Your Name] – Pay Period [Date]',
+    emailBody: `I am writing regarding a payroll query.\n\nEmployee name: [Your Name]\nEmployee ID: [ID]\nPay period affected: [Pay period / date]\nDescription of issue: [e.g. incorrect hours, missing allowance, not paid]\n\nPlease investigate and advise on the resolution. Thank you.`
+  },
+  'hr-leave': {
+    type: 'route', dept: 'hr',
+    headline: 'Leave or rostering query',
+    emailSubject: 'Leave Query – [Your Name]',
+    emailBody: `I have a query regarding leave or my roster.\n\nEmployee name: [Your Name]\nLeave type: [e.g. annual leave, personal/carer's leave, parental leave]\nDates in question: [Date range]\nDescription: [Describe your query or request]\n\nPlease advise on the appropriate process. Thank you.`
+  },
+  'hr-onboarding': {
+    type: 'route', dept: 'hr',
+    headline: 'Onboarding or new starter HR',
+    emailSubject: 'Onboarding Query – [Employee Name]',
+    emailBody: `I have a query relating to employee onboarding or new starter paperwork.\n\nEmployee name: [Name]\nStart date: [Date]\nDescription: [Describe the query or outstanding item]\n\nPlease advise on next steps. Thank you.`
+  },
+  'hr-policy': {
+    type: 'route', dept: 'hr',
+    headline: 'HR policy or entitlements question',
+    emailSubject: 'Policy / Entitlements Query – [Topic]',
+    emailBody: `I have a question about an HR policy or employee entitlement.\n\nTopic: [e.g. parental leave, flexible working, WHS]\nDescription: [Describe your query]\n\nCould you please advise on the relevant policy or point me to the appropriate documentation? Thank you.`
+  },
+  'hr-other': {
+    type: 'route', dept: 'hr',
+    headline: 'General HR query',
+    emailSubject: 'HR Query – [Brief Description]',
+    emailBody: `I am writing with a general HR query.\n\nDescription: [Please describe your question or situation here]\n\nPlease advise on the appropriate process or next steps. Thank you.`
+  },
+
+  // ── FACILITIES ──
+  'fac-repair': {
+    type: 'route', dept: 'facilities',
+    headline: 'Building repair or maintenance',
+    emailSubject: 'Maintenance Request – [Location] – [Brief Description]',
+    emailBody: `I would like to log a maintenance or repair request.\n\nLocation: [Centre name / room / area]\nDescription of issue: [Describe the fault or maintenance needed]\nFirst noticed: [Date]\nUrgency: [e.g. urgent safety issue / can wait for scheduled maintenance]\n\nPlease arrange for this to be assessed or repaired at the earliest opportunity. Thank you.`
+  },
+  'fac-equipment': {
+    type: 'route', dept: 'facilities',
+    headline: 'Equipment or furniture request',
+    emailSubject: 'Equipment / Furniture Request – [Location]',
+    emailBody: `I am writing to raise a request regarding equipment or furniture.\n\nLocation: [Centre or office]\nItem(s) required or faulty: [Description]\nReason for request: [e.g. broken, end of life, new requirement]\n\nPlease advise on the process or timeframe to address this. Thank you.`
+  },
+  'fac-cleaning': {
+    type: 'route', dept: 'facilities',
+    headline: 'Cleaning or hygiene concern',
+    emailSubject: 'Cleaning Concern – [Location]',
+    emailBody: `I am writing to raise a cleaning or hygiene concern.\n\nLocation: [Centre or specific area]\nDescription: [Describe the issue — e.g. missed clean, hygiene standard, specific area]\nDate/time noticed: [When]\n\nPlease arrange for this to be addressed. Thank you.`
+  },
+  'fac-safety': {
+    type: 'route', dept: 'facilities',
+    headline: 'Safety or hazard report',
+    emailSubject: '⚠️ Safety Hazard Report – [Location] – URGENT',
+    emailBody: `I am writing to report a safety concern or hazard that requires prompt attention.\n\nLocation: [Centre / specific area]\nHazard description: [Describe the hazard clearly]\nRisk level: [e.g. immediate danger / potential risk]\nDate/time identified: [When]\n\nPlease treat this as a priority and advise on immediate next steps. If this is an immediate danger, I will also notify the Centre Manager directly.`
+  },
+
+  // ── OPERATIONS ──
+  'ops-enrolment': {
+    type: 'route', dept: 'operations',
+    headline: 'Enrolment or waitlist',
+    emailSubject: 'Enrolment Query – [Centre Name]',
+    emailBody: `I am writing regarding an enrolment or waitlist matter at one of our centres.\n\nCentre: [Centre name]\nDescription: [Describe the query or situation]\n\nPlease advise on the correct process or next steps. Thank you.`
+  },
+  'ops-regulatory': {
+    type: 'route', dept: 'operations',
+    headline: 'Regulatory or licensing matter',
+    emailSubject: 'Regulatory / Licensing Query – [Centre Name / Topic]',
+    emailBody: `I am writing with a regulatory or licensing query.\n\nCentre: [Centre name if applicable]\nTopic: [e.g. ACECQA, NQF assessment, service approval]\nDescription: [Describe the query or situation]\n\nPlease advise on the appropriate next steps or point me to the relevant documentation. Thank you.`
+  },
+  'ops-parent': {
+    type: 'route', dept: 'operations',
+    headline: 'Parent or family escalation',
+    emailSubject: 'Parent Query Escalation – [Centre Name]',
+    emailBody: `I am writing to escalate a parent or family query that requires support from the Centre Operations team.\n\nCentre: [Centre name]\nNature of query: [Describe the situation — do not include personal details in email]\nCurrent status: [What has already been done or communicated]\n\nPlease advise on next steps for resolution. Thank you.`
+  },
+  'ops-other': {
+    type: 'route', dept: 'operations',
+    headline: 'Centre operations query',
+    emailSubject: 'Centre Operations Query – [Brief Description]',
+    emailBody: `I have a centre operations query that I would like support with.\n\nCentre: [Centre name if applicable]\nDescription: [Describe your query or situation]\n\nPlease advise on the appropriate process. Thank you.`
+  }
+};
+
+// ═══════════════════════════════════════════════
+// NAVIGATION STATE
+// ═══════════════════════════════════════════════
+let history = [];
+let currentScreen = 's-welcome';
+
+const CATEGORY_MAP = {
+  'finance':     's-finance',
+  'procurement': 's-procurement',
+  'it':          's-it',
+  'hr':          's-hr',
+  'facilities':  's-facilities',
+  'operations':  's-operations'
+};
+
+const PROGRESS_MAP = {
+  's-welcome':     { pct: 5,  label: 'Getting started' },
+  's-finance':     { pct: 35, label: 'Finance & Payments' },
+  's-procurement': { pct: 35, label: 'Purchasing & Suppliers' },
+  's-it':          { pct: 35, label: 'IT & Systems' },
+  's-hr':          { pct: 35, label: 'HR & People' },
+  's-facilities':  { pct: 35, label: 'Facilities' },
+  's-operations':  { pct: 35, label: 'Centre Operations' },
+  's-result':      { pct: 100, label: 'Done' },
+  's-browse':      { pct: 20, label: 'All departments' }
+};
+
+function goScreen(id) {
+  history.push(currentScreen);
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  updateProgress(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (!history.length) return;
+  document.getElementById(currentScreen).classList.remove('active');
+  const prev = history.pop();
+  document.getElementById(prev).classList.add('active');
+  currentScreen = prev;
+  updateProgress(prev);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goCategory(cat) {
+  goScreen(CATEGORY_MAP[cat]);
+}
+
+function updateProgress(screenId) {
+  const p = PROGRESS_MAP[screenId] || { pct: 50, label: '' };
+  document.getElementById('progressFill').style.width = p.pct + '%';
+  document.getElementById('progressLabel').textContent = p.label;
+}
+
+// ═══════════════════════════════════════════════
+// RESULT RENDERING
+// ═══════════════════════════════════════════════
+function goResult(key) {
+  const r = RESULTS[key];
+  if (!r) return;
+  renderResult(r);
+  goScreen('s-result');
+}
+
+function renderResult(r) {
+  const container = document.getElementById('resultContent');
+
+  if (r.type === 'selfserve') {
+    const dept = CONFIG.departments[r.routeToDept];
+    const emailBody = r.emailBody;
+    const emailFull = `To: ${dept.email}\nSubject: ${r.emailSubject}\n\n${emailBody}`;
+    const mailtoLink = `mailto:${encodeURIComponent(dept.email)}?subject=${encodeURIComponent(r.emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+    container.innerHTML = `
+      <div class="answer-card">
+        <div class="answer-eyebrow">✓ Answered here</div>
+        <div class="answer-body">${r.answer}</div>
+      </div>
+      <div class="route-card">
+        <div class="route-dept-pill">${dept.icon} ${escHtml(dept.name)}</div>
+        <div class="route-title">Still need to raise a request?</div>
+        <div class="route-sub">Use this pre-written email to contact the right team directly. Edit the details in [brackets] before sending.</div>
+        ${emailBlock(dept, r.emailSubject, emailBody)}
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="copyText(${JSON.stringify(emailFull)})">Copy email</button>
+          <a class="btn btn-ghost" href="${mailtoLink}">Open in email app</a>
+        </div>
+      </div>`;
+  } else {
+    const dept = CONFIG.departments[r.dept];
+    const emailBody = r.emailBody;
+    const emailFull = `To: ${dept.email}\nSubject: ${r.emailSubject}\n\n${emailBody}`;
+    const mailtoLink = `mailto:${encodeURIComponent(dept.email)}?subject=${encodeURIComponent(r.emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+    container.innerHTML = `
+      <div class="route-card">
+        <div class="route-dept-pill">${dept.icon} ${escHtml(dept.name)}</div>
+        <div class="route-title">${escHtml(r.headline)}</div>
+        <div class="route-sub">This request goes to <strong>${escHtml(dept.name)}</strong>. A draft email has been prepared — edit the details in [brackets] then send, or open directly in your email app.</div>
+        ${emailBlock(dept, r.emailSubject, emailBody)}
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyText(${JSON.stringify(emailFull)})">Copy email</button>
+          <a class="btn btn-ghost" href="${mailtoLink}">Open in email app</a>
+        </div>
+      </div>`;
+  }
+}
+
+function emailBlock(dept, subject, body) {
+  return `
+    <div class="email-block">
+      <div class="email-row">
+        <span class="email-lbl">To</span>
+        <span class="email-val">${escHtml(dept.email)}</span>
+      </div>
+      <div class="email-row">
+        <span class="email-lbl">Subject</span>
+        <span class="email-val">${escHtml(subject)}</span>
+      </div>
+      <div class="email-row body-row">
+        <span class="email-lbl">Body</span>
+        <span class="email-val email-body-text">${escHtml(body)}</span>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// BROWSE ALL DEPARTMENTS
+// ═══════════════════════════════════════════════
+function renderBrowse() {
+  const list = document.getElementById('deptBrowseList');
+  list.innerHTML = Object.values(CONFIG.departments).map(d => `
+    <div class="dept-row">
+      <div class="dept-row-icon">${d.icon}</div>
+      <div class="dept-row-text">
+        <div class="dept-row-name">${escHtml(d.name)}</div>
+        <div class="dept-row-desc">${escHtml(d.desc)}</div>
+        <div class="dept-row-email">${escHtml(d.email)}</div>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="mailto:${encodeURIComponent(d.email)}" style="flex-shrink:0;margin:0;">Email</a>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════
+function escHtml(str) {
+  return String(str||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('Copied to clipboard ✓'))
+    .catch(() => {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('Copied ✓');
+    });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// INIT
+renderBrowse();
+updateProgress('s-welcome');
+</script>
+</body>
+</html>
